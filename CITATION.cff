@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this report, please cite it using the metadata below."
+type: report
+title: "Hand–Eye–Fast Brain: A Biologically Inspired Control Architecture for Local Desktop Agents"
+authors:
+  - name: "dove-pen"
+    website: "https://github.com/dove-pen"
+version: "0.1"
+date-released: "2026-12-18"
+license: "CC-BY-4.0"
+url: "https://github.com/dove-pen/hand-eye-fast-brain"
+abstract: >-
+  A design-stage technical report proposing Hand–Eye–Fast Brain (HEFB), a biologically inspired control architecture for local desktop agents. The report translates six biological control principles into a three-layer, four-loop, four-ledger architecture with one deterministic action gate, develops seven control-plane invariants, and describes a model-independent conformance-testing approach based on a scripted planner provider. It reports the implemented P0/P1-0 prototype status and a falsifiable evaluation plan; no controlled evaluation results are claimed.
+keywords:
+  - desktop agents
+  - computer-use agents
+  - biologically inspired control
+  - human oversight
+  - failure recovery
+  - conformance testing
+preferred-citation:
+  type: report
+  title: "Hand–Eye–Fast Brain: A Biologically Inspired Control Architecture for Local Desktop Agents"
+  authors:
+    - name: "dove-pen"
+      website: "https://github.com/dove-pen"
+  year: 2026
+  month: 12
+  version: "0.1"
+  license: "CC-BY-4.0"
+  url: "https://github.com/dove-pen/hand-eye-fast-brain"

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="Preemption semantics for pause and amend during an in-flight action">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#43554E"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="620" fill="#FFFFFF"/>
+
+  <!-- Panel A -->
+  <rect x="30" y="20" width="1060" height="270" rx="14" fill="#F7FAF8" stroke="#CFDDD4" stroke-width="1.5"/>
+  <text x="54" y="54" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="700" fill="#1F3D34">A · Pause during an in-flight action (current step unchanged)</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- stage 1 -->
+    <rect x="54" y="88" width="218" height="112" rx="10" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.5"/>
+    <text x="70" y="116" font-size="17.0" font-weight="700" fill="#1E2824">t0 · dispatch</text>
+    <text x="70" y="142" font-size="14.2" fill="#58655F">step 2 action dispatched</text>
+    <text x="70" y="162" font-size="14.2" fill="#58655F">under revision r = 1</text>
+
+    <!-- stage 2 -->
+    <rect x="310" y="88" width="218" height="112" rx="10" fill="#FCF1DA" stroke="#C59A45" stroke-width="1.5"/>
+    <text x="326" y="116" font-size="17.0" font-weight="700" fill="#4A3715">t1 · pause</text>
+    <text x="326" y="142" font-size="14.2" fill="#6D5830">user pause arrives while</text>
+    <text x="326" y="162" font-size="14.2" fill="#6D5830">the action is in flight</text>
+
+    <!-- stage 3 -->
+    <rect x="566" y="88" width="218" height="112" rx="10" fill="#EEF4F7" stroke="#8BA7B5" stroke-width="1.5"/>
+    <text x="582" y="116" font-size="17.0" font-weight="700" fill="#274956">t2 · settle</text>
+    <text x="582" y="142" font-size="14.2" fill="#466674">action ends; no verdict yet</text>
+    <text x="582" y="162" font-size="14.2" fill="#466674">awaitingVerify ← true</text>
+
+    <!-- stage 4 -->
+    <rect x="822" y="88" width="246" height="112" rx="10" fill="#E4F0EA" stroke="#3D7A67" stroke-width="1.5"/>
+    <text x="838" y="116" font-size="17.0" font-weight="700" fill="#173D32">t3 · resume</text>
+    <text x="838" y="142" font-size="14.2" fill="#3C5E53">verify step 2 once;</text>
+    <text x="838" y="162" font-size="14.2" fill="#3C5E53">do not repeat the action</text>
+  </g>
+
+  <line x1="272" y1="144" x2="310" y2="144" stroke="#43554E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="528" y1="144" x2="566" y2="144" stroke="#43554E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="784" y1="144" x2="822" y2="144" stroke="#43554E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <text x="54" y="238" font-family="Arial, Helvetica, sans-serif" font-size="14.8" fill="#3E5149">Pause is not failure. The gate verifies what has already happened before advancing.</text>
+  <text x="54" y="262" font-family="Arial, Helvetica, sans-serif" font-size="13.6" fill="#66746D">If the current step is later edited or a new step is inserted before it, awaitingVerify is cleared.</text>
+
+  <!-- Panel B -->
+  <rect x="30" y="310" width="1060" height="280" rx="14" fill="#FBF8F1" stroke="#DECFB2" stroke-width="1.5"/>
+  <text x="54" y="344" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="700" fill="#443516">B · Amend the current step while its action is in flight</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- stage 1 -->
+    <rect x="54" y="380" width="218" height="112" rx="10" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.5"/>
+    <text x="70" y="408" font-size="17.0" font-weight="700" fill="#1E2824">t0 · dispatch</text>
+    <text x="70" y="434" font-size="14.2" fill="#58655F">step 2 action dispatched</text>
+    <text x="70" y="454" font-size="14.2" fill="#58655F">under revision r = 1</text>
+
+    <!-- stage 2 -->
+    <rect x="310" y="380" width="218" height="112" rx="10" fill="#FCF1DA" stroke="#C59A45" stroke-width="1.5"/>
+    <text x="326" y="408" font-size="17.0" font-weight="700" fill="#4A3715">t1 · amend</text>
+    <text x="326" y="434" font-size="14.2" fill="#6D5830">user replaces step 2;</text>
+    <text x="326" y="454" font-size="14.2" fill="#6D5830">revision r becomes 2</text>
+
+    <!-- stage 3 -->
+    <rect x="566" y="380" width="218" height="112" rx="10" fill="#F7E8E4" stroke="#A34A3C" stroke-width="1.5"/>
+    <text x="582" y="408" font-size="17.0" font-weight="700" fill="#5C281F">t2 · settle</text>
+    <text x="582" y="434" font-size="14.2" fill="#7B4B42">old action ends; revision</text>
+    <text x="582" y="454" font-size="14.2" fill="#7B4B42">mismatch: verdict dropped</text>
+
+    <!-- stage 4 -->
+    <rect x="822" y="380" width="246" height="112" rx="10" fill="#E4F0EA" stroke="#3D7A67" stroke-width="1.5"/>
+    <text x="838" y="408" font-size="17.0" font-weight="700" fill="#173D32">t3 · resume</text>
+    <text x="838" y="434" font-size="14.2" fill="#3C5E53">execute new step 2</text>
+    <text x="838" y="454" font-size="14.2" fill="#3C5E53">under r = 2; old step does not run</text>
+  </g>
+
+  <line x1="272" y1="436" x2="310" y2="436" stroke="#43554E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="528" y1="436" x2="566" y2="436" stroke="#43554E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="784" y1="436" x2="822" y2="436" stroke="#43554E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <text x="54" y="536" font-family="Arial, Helvetica, sans-serif" font-size="14.8" fill="#4A3D22">The screen may already reflect the old action. The protocol does not attribute a stale result to the new plan;</text>
+  <text x="54" y="560" font-family="Arial, Helvetica, sans-serif" font-size="14.8" fill="#4A3D22">it pauses and reports what happened. This is implemented and covered by session tests.</text>
+</svg>

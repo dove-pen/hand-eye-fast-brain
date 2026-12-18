@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="770" viewBox="0 0 1120 770" role="img" aria-label="Hand-Eye-Fast Brain target architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4D5E57"/>
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFFFFF"/>
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B88A2E"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="770" fill="#FFFFFF"/>
+
+  <!-- Legend -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15.0" fill="#4E5D56">
+    <rect x="915" y="716" width="28" height="14" rx="3" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4"/>
+    <text x="950" y="727" font-size="12.0">implemented (P0/P1-0)</text>
+    <rect x="915" y="738" width="28" height="14" rx="3" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="950" y="749" font-size="12.0">planned</text>
+  </g>
+
+  <!-- User -->
+  <rect x="360" y="14" width="270" height="56" rx="14" fill="#FCEFD2" stroke="#C49A4A" stroke-width="1.8"/>
+  <text x="495" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22.1" font-weight="700" fill="#3F3218">User / operator</text>
+  <text x="495" y="57" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15.0" fill="#6D5A32">highest authority · pause · abort · amend · rebuild</text>
+  <line x1="495" y1="70" x2="495" y2="94" stroke="#B88A2E" stroke-width="2.2" marker-end="url(#arrow-gold)"/>
+
+  <!-- Reflex layer -->
+  <rect x="65" y="94" width="825" height="96" rx="12" fill="#F9F6EC" stroke="#D8D1C0" stroke-width="1.5"/>
+  <text x="82" y="115" font-family="Arial, Helvetica, sans-serif" font-size="14.3" font-weight="700" letter-spacing="1.1" fill="#7C6A43">REFLEX LAYER · ALWAYS AVAILABLE</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="82" y="125" width="262" height="50" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4"/>
+    <text x="96" y="145" font-size="17.6" font-weight="700" fill="#1E2824">Local control service</text>
+    <text x="96" y="162" font-size="14.0" fill="#58655F">127.0.0.1 + token · CLI · control checks</text>
+
+    <rect x="356" y="125" width="240" height="50" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4"/>
+    <text x="370" y="145" font-size="17.6" font-weight="700" fill="#1E2824">Cheap observer (250 ms)</text>
+    <text x="370" y="162" font-size="14.0" fill="#58655F">changed → deep observe</text>
+
+    <rect x="608" y="125" width="264" height="50" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="622" y="145" font-size="16.3" font-weight="700" fill="#1E2824">Hotkey + sentinel (later)</text>
+    <text x="622" y="162" font-size="14.0" fill="#58655F">independent of model · 4B · DSH</text>
+  </g>
+
+  <!-- Control and observation to session arrows -->
+  <line x1="210" y1="190" x2="210" y2="216" stroke="#4D5E57" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="220" y="208" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#58655F">control</text>
+  <line x1="450" y1="190" x2="450" y2="216" stroke="#4D5E57" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="460" y="208" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#58655F">observation</text>
+
+  <!-- Central layer -->
+  <rect x="65" y="216" width="825" height="116" rx="12" fill="#EEF4F7" stroke="#CBD9DF" stroke-width="1.5"/>
+  <text x="82" y="237" font-family="Arial, Helvetica, sans-serif" font-size="14.3" font-weight="700" letter-spacing="1.1" fill="#466674">CENTRAL LAYER · SPARSE CALLS</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="82" y="247" width="270" height="68" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4"/>
+    <text x="96" y="268" font-size="17.6" font-weight="700" fill="#1E2824">Task session (P1-0)</text>
+    <text x="96" y="285" font-size="14.0" fill="#58655F">plan · revision · step index</text>
+    <text x="96" y="300" font-size="14.0" fill="#58655F">awaitingVerify · waiting / repair (W1)</text>
+
+    <rect x="364" y="247" width="245" height="68" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="378" y="268" font-size="17.6" font-weight="700" fill="#1E2824">PlannerProvider (W1/W6)</text>
+    <text x="378" y="285" font-size="14.0" fill="#58655F">slow LLM: plan · repair · report</text>
+    <text x="378" y="300" font-size="14.0" fill="#58655F">proposes JSON; does not act</text>
+
+    <rect x="621" y="247" width="251" height="68" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4"/>
+    <text x="635" y="268" font-size="17.6" font-weight="700" fill="#1E2824">Validation &amp; budgets</text>
+    <text x="635" y="285" font-size="14.0" fill="#58655F">schema · revision · rounds</text>
+    <text x="635" y="300" font-size="14.0" fill="#58655F">audit source=user | model</text>
+  </g>
+
+  <!-- Central to local arrow -->
+  <line x1="430" y1="332" x2="430" y2="362" stroke="#4D5E57" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="440" y="353" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#58655F">plan / repair</text>
+
+  <!-- Local layer -->
+  <rect x="65" y="362" width="825" height="116" rx="12" fill="#EFF6EF" stroke="#CBDCCB" stroke-width="1.5"/>
+  <text x="82" y="383" font-family="Arial, Helvetica, sans-serif" font-size="14.3" font-weight="700" letter-spacing="1.1" fill="#4D6B50">LOCAL LAYER · PER STEP</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="82" y="392" width="198" height="68" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="96" y="413" font-size="17.6" font-weight="700" fill="#1E2824">Observation</text>
+    <text x="96" y="430" font-size="14.0" fill="#58655F">UIA · candidates (W2a)</text>
+    <text x="96" y="445" font-size="14.0" fill="#58655F">attention filter (W7)</text>
+
+    <rect x="294" y="392" width="200" height="68" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4"/>
+    <text x="308" y="413" font-size="17.6" font-weight="700" fill="#1E2824">Skills + local echo</text>
+    <text x="308" y="430" font-size="14.0" fill="#58655F">8 skills now</text>
+    <text x="308" y="445" font-size="14.0" fill="#58655F">local echo / abort (W5)</text>
+
+    <rect x="508" y="392" width="168" height="68" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="522" y="413" font-size="17.6" font-weight="700" fill="#1E2824">Local 4B (W4)</text>
+    <text x="522" y="430" font-size="14.0" fill="#58655F">ambiguity only</text>
+    <text x="522" y="445" font-size="14.0" fill="#58655F">≤ 2 calls / step</text>
+
+    <rect x="690" y="392" width="182" height="68" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="704" y="413" font-size="17.6" font-weight="700" fill="#1E2824">T2 cards (W3)</text>
+    <text x="704" y="430" font-size="14.0" fill="#58655F">verified habits</text>
+    <text x="704" y="445" font-size="14.0" fill="#58655F">0 LLM rounds</text>
+  </g>
+
+  <!-- Local to gate -->
+  <line x1="487" y1="478" x2="487" y2="512" stroke="#4D5E57" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="497" y="499" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#58655F">proposed action</text>
+
+  <!-- Single action gate -->
+  <rect x="215" y="512" width="545" height="58" rx="10" fill="#245C4F" stroke="#1B473D" stroke-width="1.5"/>
+  <text x="487" y="536" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19.5" font-weight="700" fill="#FFFFFF">SINGLE ACTION GATE</text>
+  <text x="487" y="555" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.0" fill="#E3EFEB">control state · revision · risk · skill binding · failure hits · budgets</text>
+  <line x1="487" y1="570" x2="487" y2="620" stroke="#4D5E57" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="497" y="600" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#58655F">allow</text>
+
+  <!-- Environment -->
+  <rect x="250" y="620" width="470" height="70" rx="10" fill="#F2F2F2" stroke="#B8B8B8" stroke-width="1.5"/>
+  <text x="485" y="646" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.9" font-weight="700" fill="#2A2A2A">Windows 11 desktop</text>
+  <text x="485" y="666" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14.3" fill="#5B5B5B">applications · windows · focus · UIA / OCR · external change</text>
+
+  <!-- Environment to observation feedback -->
+  <path d="M 250 655 L 40 655 L 40 472 L 181 472 L 181 462" fill="none" stroke="#4D5E57" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <text x="22" y="560" transform="rotate(-90 22 560)" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#58655F">desktop observation</text>
+
+  <!-- Ledgers sidebar -->
+  <rect x="915" y="94" width="190" height="604" rx="12" fill="#FBFAF6" stroke="#D8D1C0" stroke-width="1.5"/>
+  <text x="932" y="119" font-family="Arial, Helvetica, sans-serif" font-size="14.3" font-weight="700" letter-spacing="1.1" fill="#7C6A43">FOUR LEDGERS</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="929" y="135" width="162" height="92" rx="8" fill="#FFFFFF" stroke="#B7C4BD" stroke-width="1.2"/>
+    <text x="942" y="158" font-size="16.6" font-weight="700" fill="#1E2824">Working memory</text>
+    <text x="942" y="176" font-size="13.7" fill="#58655F">plan · revision</text>
+    <text x="942" y="192" font-size="13.7" fill="#58655F">step index · evidence</text>
+    <text x="942" y="208" font-size="13.7" fill="#58655F">pending failure</text>
+
+    <rect x="929" y="240" width="162" height="92" rx="8" fill="#FFFFFF" stroke="#B7C4BD" stroke-width="1.2"/>
+    <text x="942" y="263" font-size="16.6" font-weight="700" fill="#1E2824">Task cards</text>
+    <text x="942" y="281" font-size="13.7" fill="#58655F">procedural memory</text>
+    <text x="942" y="297" font-size="13.7" fill="#58655F">verified success only</text>
+    <text x="942" y="313" font-size="13.7" fill="#58655F">preconditions · TTL</text>
+
+    <rect x="929" y="345" width="162" height="92" rx="8" fill="#FFFFFF" stroke="#B7C4BD" stroke-width="1.2"/>
+    <text x="942" y="368" font-size="16.6" font-weight="700" fill="#1E2824">Error notebook</text>
+    <text x="942" y="386" font-size="13.7" fill="#58655F">signature · cause</text>
+    <text x="942" y="402" font-size="13.7" fill="#58655F">lesson · TTL</text>
+    <text x="942" y="418" font-size="13.7" fill="#58655F">no identical retry</text>
+
+    <rect x="929" y="450" width="162" height="92" rx="8" fill="#FFFFFF" stroke="#8A9A8F" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="942" y="473" font-size="16.6" font-weight="700" fill="#1E2824">Trace (W1/W5)</text>
+    <text x="942" y="491" font-size="13.7" fill="#58655F">append-only events</text>
+    <text x="942" y="507" font-size="13.7" fill="#58655F">version · source</text>
+    <text x="942" y="523" font-size="13.7" fill="#58655F">provider · audit</text>
+  </g>
+
+  <!-- User authority note -->
+  <rect x="929" y="565" width="162" height="116" rx="8" fill="#FCF3DF" stroke="#D6B77B" stroke-width="1.2"/>
+  <text x="942" y="588" font-family="Arial, Helvetica, sans-serif" font-size="16.2" font-weight="700" fill="#493A1F">Authority rule</text>
+  <text x="942" y="606" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#5A4A2D">user commands outrank</text>
+  <text x="942" y="622" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#5A4A2D">model proposals;</text>
+  <text x="942" y="638" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#5A4A2D">model proposals cannot</text>
+  <text x="942" y="654" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#5A4A2D">write memory or bypass</text>
+  <text x="942" y="670" font-family="Arial, Helvetica, sans-serif" font-size="13.7" fill="#5A4A2D">the gate.</text>
+</svg>
